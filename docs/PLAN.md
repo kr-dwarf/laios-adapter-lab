@@ -23,3 +23,6 @@ Validation in examples/test-run.txt: 39 unittest methods (including 18 happy-pat
 - 65 hardened IDs retained plus original 39; 10 additional schema/manifest checks, total 75 local unittest methods. 18 adapters and 90 fault vectors unchanged.
 - Added schema definitions and hash binding to manifest, fail closed if schema changes under an active fixture registration, and fourth checked example (schemas.json). No actual adapter, provider, package install, user data, write or egress functionality.
 - CI remains a lab check, not an official LAIOS gate. Additional work beyond this fixed P0 scope requires a new decision.
+
+## B0–B3 productization
+See PRODUCTIZATION.md and RESEARCH.md for the complete planned stages. This increment implements nested fixture result validation, known schema subset checks, fixture digest binding, deterministic logical expiry/revocation, serialized mock quota handling, receipt hash chain, 29 authored alternate fixtures, 137 conformance vectors (18 normal + 90 fault + 29 alternates), and fixed 75 ID floor. Local tests: 109 methods; all passed; 5 deterministic example files reconciled. No package launch claim yet. Runtime/CI result for this revision must be checked independently.

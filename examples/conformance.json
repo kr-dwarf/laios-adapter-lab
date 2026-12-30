@@ -1,0 +1,835 @@
+{
+  "scope": "SYNTHETIC_LAB",
+  "normal_vectors": 18,
+  "fault_vectors": 90,
+  "alternate_vectors": 29,
+  "total_vectors": 137,
+  "passed_vectors": 137,
+  "failed_ids": [],
+  "vectors": [
+    {
+      "case_id": "AD87/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD87/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD87/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD87/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD87/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD87/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD36/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD36/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD36/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD36/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD36/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD36/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD79/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD79/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD79/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD79/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD79/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD79/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD88/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD88/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD88/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD88/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD88/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD88/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD15/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD15/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD15/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD15/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD15/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD15/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD16/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD16/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD16/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD16/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD16/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD16/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD17/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD17/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD17/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD17/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD17/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD17/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD18/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD18/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD18/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD18/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD18/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD18/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD19/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD19/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD19/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD19/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD19/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD19/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD27/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD27/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD27/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD27/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD27/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD27/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD13/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD13/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD13/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD13/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD13/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD13/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD28/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD28/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD28/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD28/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD28/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD28/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD32/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD32/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD32/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD32/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD32/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD32/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD41/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD41/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD41/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD41/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD41/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD41/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD46/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD46/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD46/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD46/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD46/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD46/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD50/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD50/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD50/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD50/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD50/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD50/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD60/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD60/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD60/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD60/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD60/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD60/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD61/normal",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD61/fault/malformed",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD61/fault/timeout",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD61/fault/unknown",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "ok": true
+    },
+    {
+      "case_id": "AD61/fault/tainted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD61/fault/forged_source",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD15/corpus/empty",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD15/corpus/unicode",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD16/corpus/none",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD17/corpus/empty",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD17/corpus/unicode",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD18/corpus/quoted",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD18/corpus/duplicate_header",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD18/corpus/extra_column",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD19/corpus/null",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD19/corpus/nested",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD19/corpus/integer_range",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD19/corpus/bad",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD19/corpus/duplicate",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD27/corpus/same",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD36/corpus/clean",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD36/corpus/duplicate",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD79/corpus/mismatch",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD79/corpus/bad_digest",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD88/corpus/same",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD88/corpus/remove",
+      "expected": "UNTRUSTED_FIXTURE_RESULT",
+      "actual": "UNTRUSTED_FIXTURE_RESULT",
+      "ok": true
+    },
+    {
+      "case_id": "AD88/corpus/duplicate",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD13/corpus/bad_text",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD28/corpus/bad_list",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD32/corpus/bad_item",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD41/corpus/bad_hint",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD46/corpus/bad_block",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD50/corpus/bad_object",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD60/corpus/bad_status",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    },
+    {
+      "case_id": "AD61/corpus/bad_project",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "ok": true
+    }
+  ],
+  "full_json_schema_compliance": false,
+  "real_integration_verified": false
+}

@@ -1,6 +1,6 @@
 """Machine-readable provisional contracts exported without third-party dependencies."""
 from .contract import VERSION,MAX_JSON_BYTES,MAX_JSON_DEPTH,MAX_JSON_NODES,hash_json
-from .output_shapes import SHAPES,FALSE_ONLY
+from .output_shapes import NORMAL
 TYPES={str:'string',int:'integer',bool:'boolean',list:'array',dict:'object'}
 DRAFT='https://json-schema.org/draft/2020-12/schema'
 def obj(props):
@@ -21,13 +21,9 @@ def adapter_schema(id,args,fixtures):
     # deliberately produce failure/unknown. For others this is normal output,
     # not the separate injection path.
     if id=='AD87':output=obj({'text':{'type':'string'},'tainted':{'const':True}})
-    else:
-        props={k:({'const':False} if k in FALSE_ONLY else {'type':TYPES[t]}) for k,t in SHAPES[id].items()}
-        if id=='AD41':
-            props['tools']={'type':'array','items':{'type':'object','properties':{'claims_verified':{'const':False},'invokable':{'const':False}},'required':['claims_verified','invokable']}}
-        output=obj(props)
+    else:output=NORMAL[id]
     return {'schema_version':VERSION,'adapter_id':id,'fixture_ids':list(fixtures),
             'input_args':{'$schema':DRAFT,**obj(fields)},'normal_output':{'$schema':DRAFT,**output},
             'common_envelope':common_schema(),
             'limits':{'max_bytes':MAX_JSON_BYTES,'max_depth':MAX_JSON_DEPTH,'max_nodes':MAX_JSON_NODES},
-            'notes':'Synthetic lab only; top-level declarative shape, no official provider compatibility or authority.'}
+            'notes':'Synthetic lab only; declared nested subset, no official provider compatibility or authority.'}

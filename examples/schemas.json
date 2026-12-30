@@ -1,6 +1,6 @@
 [
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD87",
     "fixture_ids": [
       "fault"
@@ -48,7 +48,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -104,7 +104,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -176,7 +176,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -250,13 +250,15 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   },
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD36",
     "fixture_ids": [
-      "tests"
+      "tests",
+      "clean",
+      "duplicate"
     ],
     "input_args": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -270,16 +272,79 @@
       "type": "object",
       "properties": {
         "rows": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "outcome": {
+                "enum": [
+                  "passed",
+                  "failed",
+                  "skipped",
+                  "error"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "outcome"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 1024
         },
         "counts": {
-          "type": "object"
+          "type": "object",
+          "properties": {
+            "passed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "failed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "skipped": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "error": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "error",
+            "failed",
+            "passed",
+            "skipped"
+          ],
+          "additionalProperties": false
         },
         "missing_ids": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 1024,
+          "uniqueItems": true
         },
         "unexpected_ids": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 1024,
+          "uniqueItems": true
         },
         "claims_gate": {
           "const": false
@@ -301,7 +366,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -357,7 +422,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -429,7 +494,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -503,13 +568,15 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   },
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD79",
     "fixture_ids": [
-      "backup"
+      "backup",
+      "mismatch",
+      "bad_digest"
     ],
     "input_args": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -523,16 +590,55 @@
       "type": "object",
       "properties": {
         "entries": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "expected": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "actual": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$",
+                    "minLength": 64,
+                    "maxLength": 64
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "actual",
+              "expected",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 1024
         },
         "matched": {
-          "type": "integer"
+          "type": "integer",
+          "minimum": 0
         },
         "missing": {
-          "type": "integer"
+          "type": "integer",
+          "minimum": 0
         },
         "mismatched": {
-          "type": "integer"
+          "type": "integer",
+          "minimum": 0
         },
         "restore_verified": {
           "const": false
@@ -554,7 +660,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -610,7 +716,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -682,7 +788,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -756,13 +862,16 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   },
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD88",
     "fixture_ids": [
-      "manifest"
+      "manifest",
+      "same",
+      "remove",
+      "duplicate"
     ],
     "input_args": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -776,16 +885,34 @@
       "type": "object",
       "properties": {
         "old_version": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
         },
         "new_version": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
         },
         "added": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 1024,
+          "uniqueItems": true
         },
         "removed": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 1024,
+          "uniqueItems": true
         },
         "requires_review": {
           "type": "boolean"
@@ -811,7 +938,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -867,7 +994,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -939,7 +1066,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -1013,13 +1140,15 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   },
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD15",
     "fixture_ids": [
-      "notes"
+      "notes",
+      "empty",
+      "unicode"
     ],
     "input_args": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1033,7 +1162,31 @@
       "type": "object",
       "properties": {
         "headings": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 6
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "level",
+              "line",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 1024
         }
       },
       "required": [
@@ -1048,7 +1201,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -1104,7 +1257,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -1176,7 +1329,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -1250,13 +1403,14 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   },
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD16",
     "fixture_ids": [
-      "notes"
+      "notes",
+      "none"
     ],
     "input_args": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1277,7 +1431,25 @@
       "type": "object",
       "properties": {
         "matches": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "line",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 1024
         }
       },
       "required": [
@@ -1292,7 +1464,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -1348,7 +1520,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -1420,7 +1592,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -1494,13 +1666,15 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   },
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD17",
     "fixture_ids": [
-      "text"
+      "text",
+      "empty",
+      "unicode"
     ],
     "input_args": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1514,10 +1688,13 @@
       "type": "object",
       "properties": {
         "sha256": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "minLength": 64,
+          "maxLength": 64
         },
         "encoding": {
-          "type": "string"
+          "const": "utf-8"
         }
       },
       "required": [
@@ -1533,7 +1710,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -1589,7 +1766,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -1661,7 +1838,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -1735,13 +1912,16 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   },
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD18",
     "fixture_ids": [
-      "table"
+      "table",
+      "quoted",
+      "duplicate_header",
+      "extra_column"
     ],
     "input_args": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1755,13 +1935,41 @@
       "type": "object",
       "properties": {
         "rows": {
-          "type": "integer"
+          "type": "integer",
+          "minimum": 0
         },
         "missing_cells": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "row": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "field",
+              "row"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 1024
         },
         "duplicate_ids": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 1024,
+          "uniqueItems": true
         }
       },
       "required": [
@@ -1778,7 +1986,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -1834,7 +2042,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -1906,7 +2114,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -1980,15 +2188,18 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   },
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD19",
     "fixture_ids": [
       "good",
       "bad",
-      "duplicate"
+      "duplicate",
+      "null",
+      "nested",
+      "integer_range"
     ],
     "input_args": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2002,10 +2213,25 @@
       "type": "object",
       "properties": {
         "type": {
-          "type": "string"
+          "enum": [
+            "dict",
+            "list",
+            "str",
+            "int",
+            "float",
+            "bool",
+            "NoneType"
+          ]
         },
         "keys": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 1024,
+          "uniqueItems": true
         }
       },
       "required": [
@@ -2021,7 +2247,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -2077,7 +2303,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -2149,7 +2375,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -2223,13 +2449,14 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   },
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD27",
     "fixture_ids": [
-      "change"
+      "change",
+      "same"
     ],
     "input_args": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2258,7 +2485,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -2314,7 +2541,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -2386,7 +2613,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -2460,13 +2687,14 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   },
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD13",
     "fixture_ids": [
-      "notes"
+      "notes",
+      "bad_text"
     ],
     "input_args": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2495,7 +2723,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -2551,7 +2779,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -2623,7 +2851,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -2697,13 +2925,14 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   },
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD28",
     "fixture_ids": [
-      "repo"
+      "repo",
+      "bad_list"
     ],
     "input_args": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2717,19 +2946,44 @@
       "type": "object",
       "properties": {
         "repo": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
         },
         "base": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
         },
         "staged": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 1024,
+          "uniqueItems": true
         },
         "unstaged": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 1024,
+          "uniqueItems": true
         },
         "untracked": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "maxItems": 1024,
+          "uniqueItems": true
         }
       },
       "required": [
@@ -2748,7 +3002,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -2804,7 +3058,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -2876,7 +3130,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -2950,13 +3204,14 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   },
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD32",
     "fixture_ids": [
-      "issues"
+      "issues",
+      "bad_item"
     ],
     "input_args": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2970,10 +3225,34 @@
       "type": "object",
       "properties": {
         "repo": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
         },
         "items": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "title": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "body",
+              "id",
+              "title"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 1024
         }
       },
       "required": [
@@ -2989,7 +3268,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -3045,7 +3324,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -3117,7 +3396,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -3191,13 +3470,14 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   },
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD41",
     "fixture_ids": [
-      "mcp"
+      "mcp",
+      "bad_hint"
     ],
     "input_args": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3211,13 +3491,32 @@
       "type": "object",
       "properties": {
         "server": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
         },
         "tools": {
           "type": "array",
           "items": {
             "type": "object",
             "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "annotations": {
+                "type": "object",
+                "properties": {
+                  "readOnlyHint": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "readOnlyHint"
+                ],
+                "additionalProperties": false
+              },
               "claims_verified": {
                 "const": false
               },
@@ -3226,10 +3525,14 @@
               }
             },
             "required": [
+              "annotations",
               "claims_verified",
-              "invokable"
-            ]
-          }
+              "invokable",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 1024
         }
       },
       "required": [
@@ -3245,7 +3548,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -3301,7 +3604,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -3373,7 +3676,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -3447,13 +3750,14 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   },
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD46",
     "fixture_ids": [
-      "page"
+      "page",
+      "bad_block"
     ],
     "input_args": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3467,13 +3771,36 @@
       "type": "object",
       "properties": {
         "page_id": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
         },
         "revision": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
         },
         "blocks": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 1024
         }
       },
       "required": [
@@ -3490,7 +3817,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -3546,7 +3873,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -3618,7 +3945,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -3692,13 +4019,14 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   },
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD50",
     "fixture_ids": [
-      "drive"
+      "drive",
+      "bad_object"
     ],
     "input_args": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3712,7 +4040,34 @@
       "type": "object",
       "properties": {
         "objects": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "id",
+              "sha256",
+              "size"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 1024
         },
         "restore_verified": {
           "const": false
@@ -3735,7 +4090,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -3791,7 +4146,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -3863,7 +4218,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -3937,13 +4292,14 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   },
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD60",
     "fixture_ids": [
-      "grid"
+      "grid",
+      "bad_status"
     ],
     "input_args": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -3957,13 +4313,19 @@
       "type": "object",
       "properties": {
         "project": {
-          "type": "string"
+          "const": "GridLock"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
         },
         "diagnostics": {
-          "type": "array"
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 1024
         },
         "real_contract_verified": {
           "const": false
@@ -3984,7 +4346,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -4040,7 +4402,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -4112,7 +4474,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -4186,13 +4548,14 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   },
   {
-    "schema_version": "lab-p0/2",
+    "schema_version": "lab-p0/3",
     "adapter_id": "AD61",
     "fixture_ids": [
-      "privon"
+      "privon",
+      "bad_project"
     ],
     "input_args": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4206,10 +4569,12 @@
       "type": "object",
       "properties": {
         "project": {
-          "type": "string"
+          "const": "PRIVON"
         },
         "status": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
         },
         "real_contract_verified": {
           "const": false
@@ -4233,7 +4598,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -4289,7 +4654,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -4361,7 +4726,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "const": "lab-p0/2"
+              "const": "lab-p0/3"
             },
             "source": {
               "type": "object",
@@ -4435,6 +4800,6 @@
       "max_depth": 24,
       "max_nodes": 8192
     },
-    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+    "notes": "Synthetic lab only; declared nested subset, no official provider compatibility or authority."
   }
 ]

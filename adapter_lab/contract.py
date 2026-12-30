@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 from typing import Any
 
-VERSION='lab-p0/2'
+VERSION='lab-p0/3'
 class ContractError(ValueError): pass
 class UnknownResult(Exception): pass
 class SimulatedTimeout(Exception): pass
@@ -36,6 +36,8 @@ def object_only(value):
             for val in v:walk(val,depth+1)
         elif v is not None and type(v) not in (str,bool,int,float):
             raise ContractError('NOT_JSON')
+        elif type(v) is int and abs(v)>9007199254740991:
+            raise ContractError('INTEGER_RANGE')
         elif type(v) is str and len(v)>MAX_JSON_BYTES:
             raise ContractError('RESULT_LIMIT')
     walk(value,0)

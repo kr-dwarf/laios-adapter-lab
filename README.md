@@ -47,3 +47,13 @@ The verifier checks the exact 18-adapter scope, the original 39 and hardening ba
     python -m adapter_lab schemas AD36
 
 Each of the 18 manifests now includes a digest of its provisional JSON Schema records. The common envelope and adapter input/normal-output shapes can be inspected without a running adapter. Changes to these records change the manifest fingerprint, invalidate old fixture grants/activation, and cannot silently activate a new version. Version lab-p0/2 remains only a fixture lab. The real integration contract is intentionally undecided.
+
+## Productization candidate
+- [상세 제품화 계획](docs/PRODUCTIZATION.md) / [공식 자료 조사](docs/RESEARCH.md)
+- 18 mock adapters, 137 conformance vectors (18 default, 90 fault, 29 alternate). No real adapters.
+- Fixed 75 historical test IDs, nested schema subset, fixture digest binding, logical expiry/revoke, serialized fixture quota, receipt chain.
+- Example inspection: python -m adapter_lab inspect AD36 --fixture clean
+- Expected negative: python -m adapter_lab inspect AD19 --fixture bad (exit 2)
+- Full verification: python -m adapter_lab conformance (exit 1 if a vector mismatches)
+- Version: python -m adapter_lab --version
+- All data is built-in synthetic; inspect never accepts arbitrary file paths, endpoints, keys, or actual project data.

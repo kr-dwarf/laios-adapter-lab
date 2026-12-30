@@ -63,6 +63,40 @@ test_scope_role (test_p0.ScopeTests.test_scope_role) ... ok
 test_scope_task (test_p0.ScopeTests.test_scope_task) ... ok
 test_stale (test_p0.ScopeTests.test_stale) ... ok
 test_unknown_no_retry (test_p0.ScopeTests.test_unknown_no_retry) ... ok
+test_baseline_cannot_shrink (test_product.CLIAndBaseline.test_baseline_cannot_shrink) ... ok
+test_conformance_cli (test_product.CLIAndBaseline.test_conformance_cli) ... ok
+test_inspect_bad_fixture (test_product.CLIAndBaseline.test_inspect_bad_fixture) ... ok
+test_inspect_expected_failed (test_product.CLIAndBaseline.test_inspect_expected_failed) ... ok
+test_inspect_one (test_product.CLIAndBaseline.test_inspect_one) ... ok
+test_inspect_query (test_product.CLIAndBaseline.test_inspect_query) ... ok
+test_missing_new_schema_test_detected (test_product.CLIAndBaseline.test_missing_new_schema_test_detected) ... ok
+test_concurrent_distinct_calls (test_product.Lifecycle.test_concurrent_distinct_calls) ... ok
+test_concurrent_replay (test_product.Lifecycle.test_concurrent_replay) ... ok
+test_disable_revokes_after_reactivate (test_product.Lifecycle.test_disable_revokes_after_reactivate) ... ok
+test_event_reorder (test_product.Lifecycle.test_event_reorder) ... ok
+test_event_snapshot_not_mutable (test_product.Lifecycle.test_event_snapshot_not_mutable) ... ok
+test_event_tamper (test_product.Lifecycle.test_event_tamper) ... ok
+test_event_truncation_anchor (test_product.Lifecycle.test_event_truncation_anchor) ... ok
+test_expired_grant_registration_rejected (test_product.Lifecycle.test_expired_grant_registration_rejected) ... ok
+test_expiry_at_boundary (test_product.Lifecycle.test_expiry_at_boundary) ... ok
+test_explicit_revoke (test_product.Lifecycle.test_explicit_revoke) ... ok
+test_fixture_change_rejects_old_activation (test_product.Lifecycle.test_fixture_change_rejects_old_activation) ... ok
+test_invalid_tick_advance (test_product.Lifecycle.test_invalid_tick_advance) ... ok
+test_receipt_binds_request (test_product.Lifecycle.test_receipt_binds_request) ... ok
+test_revoke_unknown (test_product.Lifecycle.test_revoke_unknown) ... ok
+test_revoked_grant_key_not_reusable (test_product.Lifecycle.test_revoked_grant_key_not_reusable) ... ok
+test_backup_count_rejected (test_product.NestedContract.test_backup_count_rejected) ... ok
+test_bad_fixtures (test_product.NestedContract.test_bad_fixtures) ... ok
+test_conformance_report (test_product.NestedContract.test_conformance_report) ... ok
+test_diff_semantic_reject (test_product.NestedContract.test_diff_semantic_reject) ... ok
+test_integer_range (test_product.NestedContract.test_integer_range) ... ok
+test_manifest_binds_fixture (test_product.NestedContract.test_manifest_binds_fixture) ... ok
+test_nested_extra_property (test_product.NestedContract.test_nested_extra_property) ... ok
+test_nested_missing_property (test_product.NestedContract.test_nested_missing_property) ... ok
+test_nested_wrong_type (test_product.NestedContract.test_nested_wrong_type) ... ok
+test_schema_integer_does_not_accept_bool (test_product.NestedContract.test_schema_integer_does_not_accept_bool) ... ok
+test_schema_unknown_keyword (test_product.NestedContract.test_schema_unknown_keyword) ... ok
+test_wrong_count_rejected (test_product.NestedContract.test_wrong_count_rejected) ... ok
 test_all_schemas (test_schemas.SchemaExport.test_all_schemas) ... ok
 test_changed_manifest_cannot_reuse_activation (test_schemas.SchemaExport.test_changed_manifest_cannot_reuse_activation) ... ok
 test_common_statuses (test_schemas.SchemaExport.test_common_statuses) ... ok
@@ -75,6 +109,6 @@ test_schema_fingerprint_changes (test_schemas.SchemaExport.test_schema_fingerpri
 test_stale_manifest_grant (test_schemas.SchemaExport.test_stale_manifest_grant) ... ok
 
 ----------------------------------------------------------------------
-Ran 75 tests in 0.144s
+Ran 109 tests in 0.465s
 
 OK
