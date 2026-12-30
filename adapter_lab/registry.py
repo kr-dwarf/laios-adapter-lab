@@ -2,6 +2,7 @@ from dataclasses import dataclass,asdict
 from .contract import VERSION, hash_json, prepare_input, validate_envelope, error, ContractError, UnknownResult, SimulatedTimeout
 from .fixtures import F
 from . import pure, read, faults
+from .output_shapes import validate_normal_output
 
 @dataclass(frozen=True)
 class Manifest:
@@ -38,13 +39,19 @@ DEFAULT_ARGS={'AD87':{'mode':'tainted'},'AD16':{'query':'Design'}}
 
 def dispatch_fixture(id,fixture_id,args,fault=None):
     """Internal fixture dispatch; API takes no filesystem path, URL, token or command."""
+    if type(id) is not str or id not in REGISTRY:raise ContractError('UNKNOWN_ADAPTER')
+    if type(fixture_id) is not str:raise ContractError('UNKNOWN_FIXTURE')
+    if fault is not None and fault not in faults.MODES:raise ContractError('UNKNOWN_FAULT')
     m, handler=REGISTRY[id]
     if fixture_id not in m.fixtures: raise ContractError('UNKNOWN_FIXTURE')
     if type(args) is not dict or set(args)!=set(m.args) or any(type(v) is not str or len(v)>4096 for v in args.values()): raise ContractError('BAD_ARGS')
     inp=prepare_input(id,fixture_id,args,F[id][fixture_id])
     try:
         out=faults.inject(inp,fault) if fault else handler(inp)
-        return validate_envelope(inp,out)
+        validated=validate_envelope(inp,out)
+        if not fault and id!='AD87' and validated['status']=='UNTRUSTED_FIXTURE_RESULT':
+            validate_normal_output(id,validated['output'])
+        return validated
     except UnknownResult:return error(inp,'SIMULATED_UNKNOWN',True)
     except SimulatedTimeout:return error(inp,'SIMULATED_TIMEOUT')
     except (ContractError,ValueError,KeyError,TypeError,RecursionError):return error(inp,'INVALID_INPUT_OR_RESULT')

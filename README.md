@@ -34,3 +34,10 @@ On Windows use py -3 if appropriate. No extra dependencies. The result includes 
 - examples/: generated outputs and actual local test result.
 
 No implementation of model providers, write/egress, browser, command execution, external agent runners, or hold candidates. Not authorization, acceptance, production security or integration evidence. No license granted or inferred by publication; licensing can be decided separately by the owner.
+
+## Hardened P0 revision
+CI: standard public-repository Linux/Python 3.10 and Windows/Python 3.12, with read-only job token, SHA-pinned official actions, no API credentials or dependency installation. Push, pull request and manual run only. No scheduled jobs. See [CI runs](https://github.com/kr-dwarf/laios-adapter-lab/actions).
+
+    python tools/verify.py
+
+The verifier checks the exact 18-adapter scope, the original 39 test IDs, all 90 expected fault outcomes and the three deterministic example files. It detects lost original tests even if the total count grows. It is not a LAIOS Gate.

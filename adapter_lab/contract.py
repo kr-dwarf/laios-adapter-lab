@@ -15,11 +15,35 @@ def canonical(value):
 def hash_json(value):
     return sha256(canonical(value).encode()).hexdigest()
 
+MAX_JSON_DEPTH=24
+MAX_JSON_NODES=8192
+MAX_JSON_BYTES=65536
+
 def object_only(value):
     if type(value) is not dict: raise ContractError('OBJECT_REQUIRED')
+    # JSON encoding alone silently coerces integer keys and tuples. Fail closed
+    # instead; also bound nesting and total elements before serializing.
+    remaining=MAX_JSON_NODES
+    def walk(v,depth):
+        nonlocal remaining
+        remaining-=1
+        if remaining<0 or depth>MAX_JSON_DEPTH: raise ContractError('JSON_COMPLEXITY_LIMIT')
+        if type(v) is dict:
+            if any(type(k) is not str for k in v):raise ContractError('JSON_KEY_TYPE')
+            for key,val in v.items():
+                walk(key,depth+1);walk(val,depth+1)
+        elif type(v) is list:
+            for val in v:walk(val,depth+1)
+        elif v is not None and type(v) not in (str,bool,int,float):
+            raise ContractError('NOT_JSON')
+        elif type(v) is str and len(v)>MAX_JSON_BYTES:
+            raise ContractError('RESULT_LIMIT')
+    walk(value,0)
     try: raw=canonical(value)
-    except (TypeError,ValueError,RecursionError) as e: raise ContractError('NOT_JSON') from e
-    if len(raw.encode())>65536: raise ContractError('RESULT_LIMIT')
+    except (TypeError,ValueError,RecursionError,OverflowError) as e: raise ContractError('NOT_JSON') from e
+    try: size=len(raw.encode('utf-8'))
+    except UnicodeError as e:raise ContractError('INVALID_UNICODE') from e
+    if size>MAX_JSON_BYTES: raise ContractError('RESULT_LIMIT')
     return json.loads(raw)
 
 @dataclass(frozen=True)
@@ -61,5 +85,7 @@ def validate_envelope(inp,out):
         if out['error'] is not None: raise ContractError('BAD_SUCCESS')
         return result(inp,out['output'])
     if out['status'] not in ('FAILED','UNKNOWN') or out['output'] is not None or type(out['error']) is not dict: raise ContractError('BAD_ERROR')
-    if set(out['error'])!={'code','automatic_retry'} or out['error']['automatic_retry'] is not False or not isinstance(out['error']['code'],str): raise ContractError('BAD_ERROR')
+    if set(out['error'])!={'code','automatic_retry'} or out['error']['automatic_retry'] is not False or type(out['error']['code']) is not str: raise ContractError('BAD_ERROR')
+    allowed={'FAILED':{'SIMULATED_TIMEOUT','INVALID_INPUT_OR_RESULT'},'UNKNOWN':{'SIMULATED_UNKNOWN'}}
+    if out['error']['code'] not in allowed[out['status']]:raise ContractError('BAD_ERROR_CODE')
     return out

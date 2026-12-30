@@ -1,3 +1,29 @@
+test_fake_fault_rejected (test_hardening.HostHardening.test_fake_fault_rejected) ... ok
+test_invalid_grant_key (test_hardening.HostHardening.test_invalid_grant_key) ... ok
+test_invalid_grant_scope (test_hardening.HostHardening.test_invalid_grant_scope) ... ok
+test_invalid_request_identity (test_hardening.HostHardening.test_invalid_request_identity) ... ok
+test_malformed_args_not_consumed (test_hardening.HostHardening.test_malformed_args_not_consumed) ... ok
+test_manifest_bound_in_receipt (test_hardening.HostHardening.test_manifest_bound_in_receipt) ... ok
+test_snapshot_replay_after_disable (test_hardening.HostHardening.test_snapshot_replay_after_disable) ... ok
+test_all_normal_schemas (test_hardening.OutputShapes.test_all_normal_schemas) ... ok
+test_bad_claim (test_hardening.OutputShapes.test_bad_claim) ... ok
+test_empty_search (test_hardening.OutputShapes.test_empty_search) ... ok
+test_extra_field (test_hardening.OutputShapes.test_extra_field) ... ok
+test_fake_test_pass (test_hardening.OutputShapes.test_fake_test_pass) ... ok
+test_mcp_invokable (test_hardening.OutputShapes.test_mcp_invokable) ... ok
+test_unknown_adapter (test_hardening.OutputShapes.test_unknown_adapter) ... ok
+test_unknown_fault (test_hardening.OutputShapes.test_unknown_fault) ... ok
+test_wrong_type (test_hardening.OutputShapes.test_wrong_type) ... ok
+test_cycle (test_hardening.StrictJSON.test_cycle) ... ok
+test_depth (test_hardening.StrictJSON.test_depth) ... ok
+test_error_status_mismatch (test_hardening.StrictJSON.test_error_status_mismatch) ... ok
+test_fake_error_code (test_hardening.StrictJSON.test_fake_error_code) ... ok
+test_invalid_unicode (test_hardening.StrictJSON.test_invalid_unicode) ... ok
+test_nested_numeric_key (test_hardening.StrictJSON.test_nested_numeric_key) ... ok
+test_node_count (test_hardening.StrictJSON.test_node_count) ... ok
+test_numeric_key (test_hardening.StrictJSON.test_numeric_key) ... ok
+test_source_can_not_be_mutated_by_response (test_hardening.StrictJSON.test_source_can_not_be_mutated_by_response) ... ok
+test_tuple (test_hardening.StrictJSON.test_tuple) ... ok
 test_exact_scope (test_p0.ContractTests.test_exact_scope) ... ok
 test_extra_authority (test_p0.ContractTests.test_extra_authority) ... ok
 test_fault_matrix (test_p0.ContractTests.test_fault_matrix) ... ok
@@ -39,6 +65,6 @@ test_stale (test_p0.ScopeTests.test_stale) ... ok
 test_unknown_no_retry (test_p0.ScopeTests.test_unknown_no_retry) ... ok
 
 ----------------------------------------------------------------------
-Ran 39 tests in 0.042s
+Ran 65 tests in 0.072s
 
 OK
