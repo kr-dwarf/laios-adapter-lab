@@ -11,6 +11,7 @@ sys.path.insert(0,str(ROOT))
 from adapter_lab.registry import REGISTRY
 from adapter_lab.__main__ import demo
 from adapter_lab.faults import MODES
+from adapter_lab.schema_records import adapter_schema
 
 EXPECTED={'AD87','AD36','AD79','AD88','AD15','AD16','AD17','AD18','AD19','AD27','AD13','AD28','AD32','AD41','AD46','AD50','AD60','AD61'}
 EXPECT_FAULT={'malformed':'FAILED','timeout':'FAILED','unknown':'UNKNOWN','tainted':'UNTRUSTED_FIXTURE_RESULT','forged_source':'FAILED'}
@@ -22,7 +23,8 @@ def test_ids(suite):
 
 def evidence():
     return {
-       'manifests.json':[dict(asdict(REGISTRY[id][0]),fingerprint=REGISTRY[id][0].fingerprint()) for id in REGISTRY],
+       'manifests.json':[dict(REGISTRY[id][0].export(),fingerprint=REGISTRY[id][0].fingerprint()) for id in REGISTRY],
+       'schemas.json':[adapter_schema(id,REGISTRY[id][0].args,REGISTRY[id][0].fixtures) for id in REGISTRY],
        'demo.json':[demo(id) for id in REGISTRY],
        'fault-matrix.json':[{'fault':fault,'receipt':demo(id,fault)} for id in REGISTRY for fault in MODES]
     }
@@ -30,6 +32,9 @@ def evidence():
 def main():
     if set(REGISTRY)!=EXPECTED:raise SystemExit('P0 scope changed')
     baseline=set(json.loads((ROOT/'tests/baseline_ids.json').read_text()))
+    hardened=set(json.loads((ROOT/'tests/hardened_ids.json').read_text()))
+    if not baseline<=hardened:raise SystemExit('39 original IDs missing from hardening baseline')
+    baseline=baseline|hardened
     current=list(test_ids(unittest.defaultTestLoader.discover(str(ROOT/'tests'))))
     if len(current)!=len(set(current)):raise SystemExit('duplicate test IDs')
     missing=baseline-set(current)
@@ -41,6 +46,6 @@ def main():
         # Normalize tuples etc and platform line endings while comparing.
         if json.loads((ROOT/'examples'/name).read_text(encoding='utf-8'))!=json.loads(json.dumps(obj)):
             raise SystemExit('Stale example: '+name)
-    print(json.dumps({'scope':'SYNTHETIC_P0','baseline_ids':len(baseline),'current_ids':len(current),'missing_ids':[],'adapters':18,'fault_vectors':90,'example_files_matched':3},sort_keys=True))
+    print(json.dumps({'scope':'SYNTHETIC_P0','baseline_ids':len(baseline),'current_ids':len(current),'missing_ids':[],'adapters':18,'fault_vectors':90,'example_files_matched':len(ev)},sort_keys=True))
 
 if __name__=='__main__':main()

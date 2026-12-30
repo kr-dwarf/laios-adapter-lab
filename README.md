@@ -40,4 +40,10 @@ CI: standard public-repository Linux/Python 3.10 and Windows/Python 3.12, with r
 
     python tools/verify.py
 
-The verifier checks the exact 18-adapter scope, the original 39 test IDs, all 90 expected fault outcomes and the three deterministic example files. It detects lost original tests even if the total count grows. It is not a LAIOS Gate.
+The verifier checks the exact 18-adapter scope, the original 39 and hardening baseline 65 test IDs, all 90 expected fault outcomes and the four deterministic example files. It detects lost original tests even if the total count grows. It is not a LAIOS Gate.
+
+## Schema-bound revision
+    python -m adapter_lab schemas
+    python -m adapter_lab schemas AD36
+
+Each of the 18 manifests now includes a digest of its provisional JSON Schema records. The common envelope and adapter input/normal-output shapes can be inspected without a running adapter. Changes to these records change the manifest fingerprint, invalidate old fixture grants/activation, and cannot silently activate a new version. Version lab-p0/2 remains only a fixture lab. The real integration contract is intentionally undecided.

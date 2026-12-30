@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 from typing import Any
 
-VERSION='lab-p0/1'
+VERSION='lab-p0/2'
 class ContractError(ValueError): pass
 class UnknownResult(Exception): pass
 class SimulatedTimeout(Exception): pass

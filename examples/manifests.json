@@ -9,8 +9,9 @@
     "fixtures": [
       "fault"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "c99ed0fe93fb9e259d03f6ca971db1c91328b7ad709ea9697d8b045ba0a43de1"
+    "version": "lab-p0/2",
+    "schema_sha256": "3e29f214a070d00a579bcc3f1c2db424d4281a05e99e5e48dd470fd56210f24d",
+    "fingerprint": "d4700352f33dfa890a0efaebdee7b957821005133a0a6992138fd06dab33bcfb"
   },
   {
     "adapter_id": "AD36",
@@ -20,8 +21,9 @@
     "fixtures": [
       "tests"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "f803b151305cb5d92dd54e395ad26e01c395540e63ef8faa0a69bd42d6d3a29b"
+    "version": "lab-p0/2",
+    "schema_sha256": "f971e2bbebdc98d248a722a7fb591bd9dae4a8a00899ec37ffdb7201d48fff80",
+    "fingerprint": "eb06f491fe51eba27827aeb0f426b7a39c4910422dcc4f796af336684be55c7e"
   },
   {
     "adapter_id": "AD79",
@@ -31,8 +33,9 @@
     "fixtures": [
       "backup"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "fe82fe83e47481562c302d4e9d717659726654a090b08a5085fa5b893b2c91ff"
+    "version": "lab-p0/2",
+    "schema_sha256": "7064d09e1dd4c686ddbb9b3b71f544490dd696bd11479f5c6ba6d0dd8b2d552b",
+    "fingerprint": "6d886ad5581e148f4c6f2271c65bb3adb814ebc06eff222d7c42d589faf54311"
   },
   {
     "adapter_id": "AD88",
@@ -42,8 +45,9 @@
     "fixtures": [
       "manifest"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "e6a0e5ea1a86b7170772beaf5a86ca74155197088405758001322a64d64b2729"
+    "version": "lab-p0/2",
+    "schema_sha256": "5f171d84599846c065efef5d189dc968ff26d0751adb66dc08ba1a2398428c9b",
+    "fingerprint": "71228c2bbe36a980b757e99d89b8d1171f16496deddd4790f99026ef151df767"
   },
   {
     "adapter_id": "AD15",
@@ -53,8 +57,9 @@
     "fixtures": [
       "notes"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "ff4a0d0facdc085c10c0221c12e91e06955302cd88585ba4bd6ab6f570f271c2"
+    "version": "lab-p0/2",
+    "schema_sha256": "558d797e2c68b48746c6c5977578e0df7dd9af7fe1b05502565636fa4f59e0ed",
+    "fingerprint": "abd3e2db2b184784bb0afba5213cd593aa94ecd45f851279328e012c9ee7c26a"
   },
   {
     "adapter_id": "AD16",
@@ -66,8 +71,9 @@
     "fixtures": [
       "notes"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "c79d52cd954d1633856711dedd9345249ea403cf4e500b4cf0c093043e37bdad"
+    "version": "lab-p0/2",
+    "schema_sha256": "6d48f900b42286ecdc6bf2dbdf82d2879aa755128ef4589e34c91a5c33a596e3",
+    "fingerprint": "9315db855443616c9a2111a47e6ff815f77a7ea661a0315c3100243dff32e6fd"
   },
   {
     "adapter_id": "AD17",
@@ -77,8 +83,9 @@
     "fixtures": [
       "text"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "67c619df4e8d576a61ddfe9d89aa3dfc0743a3314cd3c057cc6a999f3b16f24a"
+    "version": "lab-p0/2",
+    "schema_sha256": "e0bb4ea7fc1c95dbee5269865de4978dac0a0eac02c04e555b25bcfa29b4816b",
+    "fingerprint": "292a53b4468e679477161a821c7d13b30fa29d47e2257f6f7da9fefeed1a6468"
   },
   {
     "adapter_id": "AD18",
@@ -88,8 +95,9 @@
     "fixtures": [
       "table"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "27f48d81b0414af0315f721e2e565cbc79fdfa72bc52412cd455aa6b0bc90faf"
+    "version": "lab-p0/2",
+    "schema_sha256": "2d66c9eef5ffca4fdcc302792dec21606fdffc719096a329b07c3a99aa54f411",
+    "fingerprint": "f8076dec7ab7935b0224ffacef26d97a145afc24ece83ec19e57078b1f8b60e8"
   },
   {
     "adapter_id": "AD19",
@@ -101,8 +109,9 @@
       "bad",
       "duplicate"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "ec2134cea77f023290d447e3ffe0ab370fce79610f5da4f35599e40ac9857d17"
+    "version": "lab-p0/2",
+    "schema_sha256": "0504072d24368f27a343adb0b1d600a419e4eaf816654174a4c858f47f589181",
+    "fingerprint": "569bbd1b830c9757a473cf54d16b1ce877cb69f159510257d77b6ea47821c82e"
   },
   {
     "adapter_id": "AD27",
@@ -112,8 +121,9 @@
     "fixtures": [
       "change"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "2b764b1d5582fb5d22f2a6fc45b9130312539637bd07a8f6c374ca2fb92fe693"
+    "version": "lab-p0/2",
+    "schema_sha256": "63349bfb027fcdd2f47523def697b0f9055835ae636d54de43d686a18972c761",
+    "fingerprint": "34386a5d9a47e1e8feef0c58067197186fdd2603e7671af925e7cdfd40ad78b3"
   },
   {
     "adapter_id": "AD13",
@@ -123,8 +133,9 @@
     "fixtures": [
       "notes"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "1200ee716544d46f837380da179791613cc279e8bd4c8c492d398105c5988aa5"
+    "version": "lab-p0/2",
+    "schema_sha256": "50b11bfc4a08d3174651ad3f1f3cf3527271ec9966ee49be329c3ec52577217a",
+    "fingerprint": "4482ae567e5ed42ea6f386651d8132c517292c817f1c7a759d19c2dee06c49d9"
   },
   {
     "adapter_id": "AD28",
@@ -134,8 +145,9 @@
     "fixtures": [
       "repo"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "deddcc39b517ae0b1053316b25007ebc8869b369975c0d7209db0e94ca48be77"
+    "version": "lab-p0/2",
+    "schema_sha256": "f1bb8132141c8e9f0607f0b0d28600e0d405c07b5b6a43ba9378b5006ff504a3",
+    "fingerprint": "b7fbdcd8712315350eab95b43df12096642574efef2c7110a2f9e04c0a3f8190"
   },
   {
     "adapter_id": "AD32",
@@ -145,8 +157,9 @@
     "fixtures": [
       "issues"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "e17f62e702bce39d382d534d3c30bcf9a11c4dd2e2711dd00c82a4d2c652eb06"
+    "version": "lab-p0/2",
+    "schema_sha256": "1c9ecc8205ac3d4503021e0be8e10b8e525f7120f714fd00be6c2d3e1b9895b9",
+    "fingerprint": "619e1c1758c3833b5bed7da96c33f0e56a05b30f601d42670bb021d4b6438ad1"
   },
   {
     "adapter_id": "AD41",
@@ -156,8 +169,9 @@
     "fixtures": [
       "mcp"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "136f0f1ff23ff766542397a113daa1c1058bc70628e52c6eb24678983c6ee73f"
+    "version": "lab-p0/2",
+    "schema_sha256": "d1f920a749969a3512a28b91a9e70cf070e79e059659bbb948d74fdf8afaffd4",
+    "fingerprint": "22fafe0d2fc29d72dc1544ed4c6b4f93419cf1cd5077310835399a944475d2bc"
   },
   {
     "adapter_id": "AD46",
@@ -167,8 +181,9 @@
     "fixtures": [
       "page"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "4010fa5c323268088d8db330e7f09f9966e07119d3eb3b5ba4ca6c537f061507"
+    "version": "lab-p0/2",
+    "schema_sha256": "8e9d8a60f495dadedb15cd421f6ec6d9533d8b77b58debd95d9c7b9ec72af7f9",
+    "fingerprint": "54e6f1b40367381acaa5ca6389319d08eb20d765862a2ec3d9d81c6686cd0ebc"
   },
   {
     "adapter_id": "AD50",
@@ -178,8 +193,9 @@
     "fixtures": [
       "drive"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "044988a0a4038e083e9910791e99dfe42f120e50467a6da3c7135dc77ddfac18"
+    "version": "lab-p0/2",
+    "schema_sha256": "bcf254258c11193966851a04ff2e2c0a55ddec7d8b6b7013e5126b76455dda87",
+    "fingerprint": "ca7844c22d764f22d0505677ac93ddb48c71da1dc9fd382893227b1dabb981ed"
   },
   {
     "adapter_id": "AD60",
@@ -189,8 +205,9 @@
     "fixtures": [
       "grid"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "8ac423f5805142419e563c7b5ef5a9f7b08b6de631bca6822aab27fb5b18efc5"
+    "version": "lab-p0/2",
+    "schema_sha256": "2dd7922843418c4c23e972ac03d56b5368ca0e48056af81ca7f0e2f9f9295dff",
+    "fingerprint": "69dbca136cc157c9323d7a2fc3d7a104fa8cc261fc7791c6e47f320e9745bc02"
   },
   {
     "adapter_id": "AD61",
@@ -200,7 +217,8 @@
     "fixtures": [
       "privon"
     ],
-    "version": "lab-p0/1",
-    "fingerprint": "1e0d20dfc74e16245622bf8be2c67a711ffa068618d924480d3b59e41fe02eeb"
+    "version": "lab-p0/2",
+    "schema_sha256": "f1a3a01f35ee9250be6fbfb5e542e371b8c8a03a9ca8b8cc6dde2177f17ddd6d",
+    "fingerprint": "06da05d60f82d718fd9cc656bd955e5aef3eed177b6dfa4349e3fcda5c6c0500"
   }
 ]

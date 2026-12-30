@@ -25,19 +25,19 @@ class Request:
     args:dict
 class Host:
     def __init__(self):
-        self.policy_version=1;self._registered=set();self._active=set();self._grants={};self._counts={};self._receipts={};self.events=[]
+        self.policy_version=1;self._registered={};self._active={};self._grants={};self._counts={};self._receipts={};self.events=[]
     def register(self,id):
         if type(id) is not str or id not in REGISTRY or id in self._registered:raise ContractError('UNKNOWN_OR_DUPLICATE_ADAPTER')
-        self._registered.add(id);return REGISTRY[id][0].fingerprint()
+        fp=REGISTRY[id][0].fingerprint();self._registered[id]=fp;return fp
     def activate_fixture(self,id,fp):
-        if type(id) is not str or id not in self._registered or fp!=REGISTRY[id][0].fingerprint():raise ContractError('MANIFEST_MISMATCH')
-        self._active.add(id)
-    def disable(self,id):self._active.discard(id)
+        if type(id) is not str or id not in self._registered or fp!=self._registered[id] or fp!=REGISTRY[id][0].fingerprint():raise ContractError('MANIFEST_MISMATCH')
+        self._active[id]=fp
+    def disable(self,id):self._active.pop(id,None)
     def bump_policy(self):self.policy_version+=1
     def grant_fixture(self,key,s):
         if type(key) is not str or not key or len(key)>128 or type(s) is not Scope or any(type(getattr(s,f)) is not str or not getattr(s,f) or len(getattr(s,f))>128 for f in ('task','revision','role','adapter_id','manifest_sha256','fixture_id')) or type(s.policy_version) is not int:
             raise ContractError('INVALID_SCOPE')
-        if (key in self._grants or s.adapter_id not in self._active or s.manifest_sha256!=REGISTRY[s.adapter_id][0].fingerprint() or s.fixture_id not in REGISTRY[s.adapter_id][0].fixtures or s.policy_version!=self.policy_version or type(s.max_calls) is not int or not 1<=s.max_calls<=10 or s.role not in {'CHIEF','WORKER','QA','ASSIST'} or not s.task or not s.revision):
+        if (key in self._grants or s.adapter_id not in self._active or s.manifest_sha256!=self._active[s.adapter_id] or s.manifest_sha256!=REGISTRY[s.adapter_id][0].fingerprint() or s.fixture_id not in REGISTRY[s.adapter_id][0].fixtures or s.policy_version!=self.policy_version or type(s.max_calls) is not int or not 1<=s.max_calls<=10 or s.role not in {'CHIEF','WORKER','QA','ASSIST'} or not s.task or not s.revision):
             raise ContractError('INVALID_SCOPE')
         self._grants[key]=s;self._counts[key]=0
     def invoke(self,r,key,fault=None):
@@ -55,6 +55,7 @@ class Host:
             return json.loads(canonical(out))
         s=self._grants.get(key)
         if r.adapter_id not in self._active:out=self._receipt(r,'DENIED','NOT_ACTIVE',False)
+        elif self._active[r.adapter_id]!=REGISTRY[r.adapter_id][0].fingerprint():out=self._receipt(r,'DENIED','MANIFEST_CHANGED',False)
         elif s is None:out=self._receipt(r,'DENIED','NO_GRANT',False)
         elif s.policy_version!=self.policy_version:out=self._receipt(r,'DENIED','STALE_POLICY',False)
         elif (s.task,s.revision,s.role,s.adapter_id,s.fixture_id,s.manifest_sha256)!=(r.task,r.revision,r.role,r.adapter_id,r.fixture_id,REGISTRY[r.adapter_id][0].fingerprint()):out=self._receipt(r,'DENIED','SCOPE_MISMATCH',False)

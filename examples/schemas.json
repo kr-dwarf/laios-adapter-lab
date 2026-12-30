@@ -1,0 +1,4440 @@
+[
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD87",
+    "fixture_ids": [
+      "fault"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "malformed",
+            "timeout",
+            "unknown",
+            "tainted",
+            "forged_source"
+          ]
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "tainted": {
+          "const": true
+        }
+      },
+      "required": [
+        "tainted",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  },
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD36",
+    "fixture_ids": [
+      "tests"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array"
+        },
+        "counts": {
+          "type": "object"
+        },
+        "missing_ids": {
+          "type": "array"
+        },
+        "unexpected_ids": {
+          "type": "array"
+        },
+        "claims_gate": {
+          "const": false
+        }
+      },
+      "required": [
+        "claims_gate",
+        "counts",
+        "missing_ids",
+        "rows",
+        "unexpected_ids"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  },
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD79",
+    "fixture_ids": [
+      "backup"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "entries": {
+          "type": "array"
+        },
+        "matched": {
+          "type": "integer"
+        },
+        "missing": {
+          "type": "integer"
+        },
+        "mismatched": {
+          "type": "integer"
+        },
+        "restore_verified": {
+          "const": false
+        }
+      },
+      "required": [
+        "entries",
+        "matched",
+        "mismatched",
+        "missing",
+        "restore_verified"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  },
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD88",
+    "fixture_ids": [
+      "manifest"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "old_version": {
+          "type": "string"
+        },
+        "new_version": {
+          "type": "string"
+        },
+        "added": {
+          "type": "array"
+        },
+        "removed": {
+          "type": "array"
+        },
+        "requires_review": {
+          "type": "boolean"
+        },
+        "automatically_activated": {
+          "const": false
+        }
+      },
+      "required": [
+        "added",
+        "automatically_activated",
+        "new_version",
+        "old_version",
+        "removed",
+        "requires_review"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  },
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD15",
+    "fixture_ids": [
+      "notes"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "headings": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "headings"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  },
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD16",
+    "fixture_ids": [
+      "notes"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "matches": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "matches"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  },
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD17",
+    "fixture_ids": [
+      "text"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "sha256": {
+          "type": "string"
+        },
+        "encoding": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "encoding",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  },
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD18",
+    "fixture_ids": [
+      "table"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "integer"
+        },
+        "missing_cells": {
+          "type": "array"
+        },
+        "duplicate_ids": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "duplicate_ids",
+        "missing_cells",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  },
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD19",
+    "fixture_ids": [
+      "good",
+      "bad",
+      "duplicate"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "keys": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "keys",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  },
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD27",
+    "fixture_ids": [
+      "change"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "diff": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "diff"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  },
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD13",
+    "fixture_ids": [
+      "notes"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  },
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD28",
+    "fixture_ids": [
+      "repo"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "repo": {
+          "type": "string"
+        },
+        "base": {
+          "type": "string"
+        },
+        "staged": {
+          "type": "array"
+        },
+        "unstaged": {
+          "type": "array"
+        },
+        "untracked": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "base",
+        "repo",
+        "staged",
+        "unstaged",
+        "untracked"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  },
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD32",
+    "fixture_ids": [
+      "issues"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "repo": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "items",
+        "repo"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  },
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD41",
+    "fixture_ids": [
+      "mcp"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "server": {
+          "type": "string"
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "claims_verified": {
+                "const": false
+              },
+              "invokable": {
+                "const": false
+              }
+            },
+            "required": [
+              "claims_verified",
+              "invokable"
+            ]
+          }
+        }
+      },
+      "required": [
+        "server",
+        "tools"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  },
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD46",
+    "fixture_ids": [
+      "page"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "blocks": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "blocks",
+        "page_id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  },
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD50",
+    "fixture_ids": [
+      "drive"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "objects": {
+          "type": "array"
+        },
+        "restore_verified": {
+          "const": false
+        },
+        "remote_verified": {
+          "const": false
+        }
+      },
+      "required": [
+        "objects",
+        "remote_verified",
+        "restore_verified"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  },
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD60",
+    "fixture_ids": [
+      "grid"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "diagnostics": {
+          "type": "array"
+        },
+        "real_contract_verified": {
+          "const": false
+        }
+      },
+      "required": [
+        "diagnostics",
+        "project",
+        "real_contract_verified",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  },
+  {
+    "schema_version": "lab-p0/2",
+    "adapter_id": "AD61",
+    "fixture_ids": [
+      "privon"
+    ],
+    "input_args": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "normal_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "real_contract_verified": {
+          "const": false
+        },
+        "real_device_verified": {
+          "const": false
+        }
+      },
+      "required": [
+        "project",
+        "real_contract_verified",
+        "real_device_verified",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "common_envelope": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNTRUSTED_FIXTURE_RESULT"
+            },
+            "output": {
+              "type": "object"
+            },
+            "error": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "FAILED"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_TIMEOUT",
+                    "INVALID_INPUT_OR_RESULT"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "lab-p0/2"
+            },
+            "source": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "BUILTIN_FIXTURE"
+                },
+                "fixture_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "synthetic": {
+                  "const": true
+                },
+                "trust": {
+                  "const": "UNTRUSTED"
+                }
+              },
+              "required": [
+                "fixture_id",
+                "kind",
+                "sha256",
+                "synthetic",
+                "trust"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "UNKNOWN"
+            },
+            "output": {
+              "type": "null"
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "enum": [
+                    "SIMULATED_UNKNOWN"
+                  ]
+                },
+                "automatic_retry": {
+                  "const": false
+                }
+              },
+              "required": [
+                "automatic_retry",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "error",
+            "output",
+            "source",
+            "status",
+            "version"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limits": {
+      "max_bytes": 65536,
+      "max_depth": 24,
+      "max_nodes": 8192
+    },
+    "notes": "Synthetic lab only; top-level declarative shape, no official provider compatibility or authority."
+  }
+]

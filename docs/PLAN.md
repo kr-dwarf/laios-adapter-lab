@@ -17,3 +17,9 @@ Validation in examples/test-run.txt: 39 unittest methods (including 18 happy-pat
 - 39 original unittest IDs retained; 26 new tests, total 65 local. Exact 18 paths and 90 fault cases fixed.
 - First CI on source commit 6a2db3e3d7ad05eabdc3f75502fb0b2aea96d8cf ran both Linux/Python 3.10 and Windows/Python 3.12 successfully ([run #1](https://github.com/kr-dwarf/laios-adapter-lab/actions/runs/52677762312)).
 - Strengthened exact result shape, invalid JSON, source and error validation, synthetic receipt binding, scope rejection, test ID comparison and deterministic example reconciliation. Review can rerun without API calls. New remote revision is checked through CI separately; do not infer its status from run #1.
+
+## Schema checkpoint
+- Second CI on e81cc386c0c7faa29920f3c43bfc2741bf106d64 succeeded on Linux and Windows ([run #2](https://github.com/kr-dwarf/laios-adapter-lab/actions/runs/52677980261)).
+- 65 hardened IDs retained plus original 39; 10 additional schema/manifest checks, total 75 local unittest methods. 18 adapters and 90 fault vectors unchanged.
+- Added schema definitions and hash binding to manifest, fail closed if schema changes under an active fixture registration, and fourth checked example (schemas.json). No actual adapter, provider, package install, user data, write or egress functionality.
+- CI remains a lab check, not an official LAIOS gate. Additional work beyond this fixed P0 scope requires a new decision.

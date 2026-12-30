@@ -3,6 +3,7 @@ from .contract import VERSION, hash_json, prepare_input, validate_envelope, erro
 from .fixtures import F
 from . import pure, read, faults
 from .output_shapes import validate_normal_output
+from .schema_records import adapter_schema
 
 @dataclass(frozen=True)
 class Manifest:
@@ -12,7 +13,10 @@ class Manifest:
     args:tuple
     fixtures:tuple
     version:str=VERSION
-    def fingerprint(self):return hash_json(asdict(self))
+    @property
+    def schema_sha256(self):return hash_json(adapter_schema(self.adapter_id,self.args,self.fixtures))
+    def export(self):return dict(asdict(self),schema_sha256=self.schema_sha256)
+    def fingerprint(self):return hash_json(self.export())
 
 SPEC=[
 ('AD87','FAULT','Failure injection',faults.run,('mode',)),
@@ -45,6 +49,7 @@ def dispatch_fixture(id,fixture_id,args,fault=None):
     m, handler=REGISTRY[id]
     if fixture_id not in m.fixtures: raise ContractError('UNKNOWN_FIXTURE')
     if type(args) is not dict or set(args)!=set(m.args) or any(type(v) is not str or len(v)>4096 for v in args.values()): raise ContractError('BAD_ARGS')
+    if id=='AD87' and args['mode'] not in faults.MODES:raise ContractError('BAD_FAULT_MODE')
     inp=prepare_input(id,fixture_id,args,F[id][fixture_id])
     try:
         out=faults.inject(inp,fault) if fault else handler(inp)
