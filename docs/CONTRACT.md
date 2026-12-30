@@ -1,0 +1,15 @@
+# Draft boundary lab-p0/1
+
+The only translation seam is adapter_lab/contract.py, with prepare_input, result, error, validate_envelope. Official LAIOS types are not assumed; if a future canonical contract is available, map fields at this seam and revalidate rather than asserting compatibility now.
+
+Input: version, adapter_id, fixture_id, args, payload, source. Source: kind=BUILTIN_FIXTURE, fixture_id, SHA-256 of canonical JSON payload, synthetic=true, trust=UNTRUSTED. Output: exact top-level fields version, source, status, output, error. Successful fixture result has output object, null error; FAILED/UNKNOWN have null output, error code, automatic_retry=false. A source mismatch, malformed envelope, top-level authority escalation or invalid JSON fails validation. All fixture results are untrusted, including tainted text and remote metadata. The source hash is a consistency value, not a signature or proof of identity.
+
+Host: register -> inactive; activate_fixture with exact manifest fingerprint -> no grant; grant_fixture binds task/revision/role/adapter/manifest/fixture/policy version/count, then invoke. Disable blocks new request; policy version changes invalidate old grant. Same ID + same request + same grant returns historical receipt; conflict denies. All receipts synthetic, no OS or Core state changed. Replay is historical evidence and not current permission. UNKNOWN never automatically retried by this host. A new ID can be submitted explicitly; persistent cross-process idempotency is not implemented.
+
+Fault injection AD87 runs against the shared output validation layer. Five modes: malformed; synthetic timeout (no real timer); unknown; tainted as untrusted data; forged source digest. Injection replaces the handler output/behavior, rather than testing actual network failures. Every adapter gets five vectors; no provider or real system is contacted.
+
+READ is a data-shape demonstration based only on built-in fixture payloads. No real file read, filesystem path, HTTP, API token, Notion content, actual Git repository, database, microphone or device access. The pure test/backup/manifest adapters accept normalized fixture payloads rather than reading actual test reports or backup folders. Real input parser/format validation and compatibility must be separate work.
+
+Limitations: in-process Python is not a sandbox. This lab has no actual human authentication, signed manifests, real policy engine, persistent evidence, durable leases, egress controls, network gateway, secret broker, concurrency, production validation or security claims. Canonical JSON and size caps are for these examples only. Top-level envelope validation is not a proof of semantic validity for arbitrary data. No Core authority, task state, acceptance or gate receives results.
+
+When reviewing actual integration, establish real C1/E1/F2 and data/write/egress boundaries first. Do not convert registry or fixture grant into live authorization. Provider adapter contracts need separate review; model integrations and all hold candidates are excluded.

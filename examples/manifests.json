@@ -1,0 +1,206 @@
+[
+  {
+    "adapter_id": "AD87",
+    "family": "FAULT",
+    "label": "Failure injection",
+    "args": [
+      "mode"
+    ],
+    "fixtures": [
+      "fault"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "c99ed0fe93fb9e259d03f6ca971db1c91328b7ad709ea9697d8b045ba0a43de1"
+  },
+  {
+    "adapter_id": "AD36",
+    "family": "PURE",
+    "label": "Test report parser",
+    "args": [],
+    "fixtures": [
+      "tests"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "f803b151305cb5d92dd54e395ad26e01c395540e63ef8faa0a69bd42d6d3a29b"
+  },
+  {
+    "adapter_id": "AD79",
+    "family": "PURE",
+    "label": "Backup manifest validator",
+    "args": [],
+    "fixtures": [
+      "backup"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "fe82fe83e47481562c302d4e9d717659726654a090b08a5085fa5b893b2c91ff"
+  },
+  {
+    "adapter_id": "AD88",
+    "family": "PURE",
+    "label": "Manifest diff",
+    "args": [],
+    "fixtures": [
+      "manifest"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "e6a0e5ea1a86b7170772beaf5a86ca74155197088405758001322a64d64b2729"
+  },
+  {
+    "adapter_id": "AD15",
+    "family": "PURE",
+    "label": "Markdown outline",
+    "args": [],
+    "fixtures": [
+      "notes"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "ff4a0d0facdc085c10c0221c12e91e06955302cd88585ba4bd6ab6f570f271c2"
+  },
+  {
+    "adapter_id": "AD16",
+    "family": "PURE",
+    "label": "Text search",
+    "args": [
+      "query"
+    ],
+    "fixtures": [
+      "notes"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "c79d52cd954d1633856711dedd9345249ea403cf4e500b4cf0c093043e37bdad"
+  },
+  {
+    "adapter_id": "AD17",
+    "family": "PURE",
+    "label": "Text hash",
+    "args": [],
+    "fixtures": [
+      "text"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "67c619df4e8d576a61ddfe9d89aa3dfc0743a3314cd3c057cc6a999f3b16f24a"
+  },
+  {
+    "adapter_id": "AD18",
+    "family": "PURE",
+    "label": "CSV quality",
+    "args": [],
+    "fixtures": [
+      "table"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "27f48d81b0414af0315f721e2e565cbc79fdfa72bc52412cd455aa6b0bc90faf"
+  },
+  {
+    "adapter_id": "AD19",
+    "family": "PURE",
+    "label": "JSON inspection",
+    "args": [],
+    "fixtures": [
+      "good",
+      "bad",
+      "duplicate"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "ec2134cea77f023290d447e3ffe0ab370fce79610f5da4f35599e40ac9857d17"
+  },
+  {
+    "adapter_id": "AD27",
+    "family": "PURE",
+    "label": "Diff viewer",
+    "args": [],
+    "fixtures": [
+      "change"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "2b764b1d5582fb5d22f2a6fc45b9130312539637bd07a8f6c374ca2fb92fe693"
+  },
+  {
+    "adapter_id": "AD13",
+    "family": "READ",
+    "label": "File fixture reader",
+    "args": [],
+    "fixtures": [
+      "notes"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "1200ee716544d46f837380da179791613cc279e8bd4c8c492d398105c5988aa5"
+  },
+  {
+    "adapter_id": "AD28",
+    "family": "READ",
+    "label": "Git status snapshot",
+    "args": [],
+    "fixtures": [
+      "repo"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "deddcc39b517ae0b1053316b25007ebc8869b369975c0d7209db0e94ca48be77"
+  },
+  {
+    "adapter_id": "AD32",
+    "family": "READ",
+    "label": "GitHub issue snapshot",
+    "args": [],
+    "fixtures": [
+      "issues"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "e17f62e702bce39d382d534d3c30bcf9a11c4dd2e2711dd00c82a4d2c652eb06"
+  },
+  {
+    "adapter_id": "AD41",
+    "family": "READ",
+    "label": "MCP tool inventory",
+    "args": [],
+    "fixtures": [
+      "mcp"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "136f0f1ff23ff766542397a113daa1c1058bc70628e52c6eb24678983c6ee73f"
+  },
+  {
+    "adapter_id": "AD46",
+    "family": "READ",
+    "label": "Notion page snapshot",
+    "args": [],
+    "fixtures": [
+      "page"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "4010fa5c323268088d8db330e7f09f9966e07119d3eb3b5ba4ca6c537f061507"
+  },
+  {
+    "adapter_id": "AD50",
+    "family": "READ",
+    "label": "Drive backup receipt",
+    "args": [],
+    "fixtures": [
+      "drive"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "044988a0a4038e083e9910791e99dfe42f120e50467a6da3c7135dc77ddfac18"
+  },
+  {
+    "adapter_id": "AD60",
+    "family": "READ",
+    "label": "GridLock diagnostic snapshot",
+    "args": [],
+    "fixtures": [
+      "grid"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "8ac423f5805142419e563c7b5ef5a9f7b08b6de631bca6822aab27fb5b18efc5"
+  },
+  {
+    "adapter_id": "AD61",
+    "family": "READ",
+    "label": "PRIVON diagnostic snapshot",
+    "args": [],
+    "fixtures": [
+      "privon"
+    ],
+    "version": "lab-p0/1",
+    "fingerprint": "1e0d20dfc74e16245622bf8be2c67a711ffa068618d924480d3b59e41fe02eeb"
+  }
+]
