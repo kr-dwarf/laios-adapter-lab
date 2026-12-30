@@ -63,6 +63,13 @@ test_scope_role (test_p0.ScopeTests.test_scope_role) ... ok
 test_scope_task (test_p0.ScopeTests.test_scope_task) ... ok
 test_stale (test_p0.ScopeTests.test_stale) ... ok
 test_unknown_no_retry (test_p0.ScopeTests.test_unknown_no_retry) ... ok
+test_bad_revision (test_package.ProductPackage.test_bad_revision) ... ok
+test_code_allowlist_complete (test_package.ProductPackage.test_code_allowlist_complete) ... ok
+test_member_check (test_package.ProductPackage.test_member_check) ... ok
+test_member_tamper (test_package.ProductPackage.test_member_tamper) ... ok
+test_program_from_clean_copy (test_package.ProductPackage.test_program_from_clean_copy) ... ok
+test_rebuild (test_package.ProductPackage.test_rebuild) ... ok
+test_version_bound (test_package.ProductPackage.test_version_bound) ... ok
 test_baseline_cannot_shrink (test_product.CLIAndBaseline.test_baseline_cannot_shrink) ... ok
 test_conformance_cli (test_product.CLIAndBaseline.test_conformance_cli) ... ok
 test_inspect_bad_fixture (test_product.CLIAndBaseline.test_inspect_bad_fixture) ... ok
@@ -109,6 +116,6 @@ test_schema_fingerprint_changes (test_schemas.SchemaExport.test_schema_fingerpri
 test_stale_manifest_grant (test_schemas.SchemaExport.test_stale_manifest_grant) ... ok
 
 ----------------------------------------------------------------------
-Ran 109 tests in 0.465s
+Ran 116 tests in 1.428s
 
 OK

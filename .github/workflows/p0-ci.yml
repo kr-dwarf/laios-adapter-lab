@@ -38,5 +38,7 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Baseline IDs and deterministic evidence
         run: python tools/verify.py
+      - name: Reproducible portable package and clean launch
+        run: python tools/verify_package.py
       - name: CLI smoke
         run: python -m adapter_lab demo AD36

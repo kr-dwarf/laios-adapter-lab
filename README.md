@@ -57,3 +57,12 @@ Each of the 18 manifests now includes a digest of its provisional JSON Schema re
 - Full verification: python -m adapter_lab conformance (exit 1 if a vector mismatches)
 - Version: python -m adapter_lab --version
 - All data is built-in synthetic; inspect never accepts arbitrary file paths, endpoints, keys, or actual project data.
+
+## Portable product candidate (no install)
+Python 3.10+ runtime required; no third-party packages, no API key, no network. Build from the source checkout:
+
+    python tools/verify_package.py --output dist/laios-adapter-lab.pyz
+    python -I -X utf8 dist/laios-adapter-lab.pyz --version
+    python -I -X utf8 dist/laios-adapter-lab.pyz conformance
+
+The verifier builds twice, compares bytes, verifies archive member hashes, then copies the exact archive to a separate temp directory and launches it with Python isolated mode. Five golden CLI outputs and three inspect checks must match. CI binds the artifact to the exact checked-out commit and logs its SHA-256. Local builds without an explicit revision are marked UNBOUND. Output is a portable zipapp, not a native executable, installed wheel or official release. Public CI uses no artifact upload/storage.

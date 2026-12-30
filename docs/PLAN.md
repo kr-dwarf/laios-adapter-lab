@@ -26,3 +26,9 @@ Validation in examples/test-run.txt: 39 unittest methods (including 18 happy-pat
 
 ## B0–B3 productization
 See PRODUCTIZATION.md and RESEARCH.md for the complete planned stages. This increment implements nested fixture result validation, known schema subset checks, fixture digest binding, deterministic logical expiry/revocation, serialized mock quota handling, receipt hash chain, 29 authored alternate fixtures, 137 conformance vectors (18 normal + 90 fault + 29 alternates), and fixed 75 ID floor. Local tests: 109 methods; all passed; 5 deterministic example files reconciled. No package launch claim yet. Runtime/CI result for this revision must be checked independently.
+
+## B4–B5 portable candidate
+- 109 product contract test IDs retained; 7 package tests added, total 116. All release candidate IDs are pinned. CI and tools/verify.py reject missing IDs.
+- tools/build.py produces a deterministic, standard-library portable zipapp with per-file SHA-256. tools/verify_package.py builds twice, verifies members and runs exact copy outside source tree with Python isolated mode. The CI checkout revision must match its supplied SHA. No paid API or package upload.
+- Security policy, changelog, productization design, explicit limits, CLI documentation. No signed release, PyPI installation, real provider/core integration or OS isolation claim.
+- Final candidate remote CI job/logs and its matching artifact digest are reported separately; source checks are not a real LAIOS gate.

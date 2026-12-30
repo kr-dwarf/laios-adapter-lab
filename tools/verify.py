@@ -42,7 +42,7 @@ def verify_ids(baselines,current):
 
 def main():
     if set(REGISTRY)!=EXPECTED:raise SystemExit('P0 scope changed')
-    baselines=[set(json.loads((ROOT/'tests'/name).read_text())) for name in ('baseline_ids.json','hardened_ids.json','schema_baseline_ids.json')]
+    baselines=[set(json.loads((ROOT/'tests'/name).read_text())) for name in ('baseline_ids.json','hardened_ids.json','schema_baseline_ids.json','product_ids.json','release_candidate_ids.json')]
     current=list(test_ids(unittest.defaultTestLoader.discover(str(ROOT/'tests'))))
     protected_count=verify_ids(baselines,current)
     ev=evidence()
